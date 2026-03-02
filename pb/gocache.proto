@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+// 定义包名
+package pb;
+
+// 指定生成的 Go 代码存放位置及包名
+option go_package = "./pb";
+
+// 请求体：需要知道查找哪个命名空间（Group）下的哪个键（Key）
+message GetRequest {
+  string group = 1;
+  string key = 2;
+}
+
+// 响应体：返回底层的字节数组
+message GetResponse {
+  bytes value = 1;
+}
+
+// 定义缓存节点间的 RPC 接口
+service GroupCache {
+  rpc Get(GetRequest) returns (GetResponse);
+}
